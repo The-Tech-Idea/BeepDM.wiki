@@ -28,16 +28,16 @@ The Directory Structure for Every Beep Data Management Project has the following
 * WorkFlow        : place to store Workflow definitions
 
 
-# Lets get to the good part:
+# Lets get to the good part
 
 
-## Create New Data Source:
+## Create New Data Source
   * Create New Class Implementing "IDataSource".
   * Deploy new Class Dll to ConnectionDrivers Directory in the Application.
   * Run "Connection Drivers" Module from Addin Tree in Application. Add new Record and Select Your Class From "Class Handler" Column.
   * Or Update File "ConnectionConfig.json" in the Config Folder in Application Folder.
   
-## Create New Addin:
+## Create New Addin
   * Create usercontrol of Form Implementing "IDM_Addin" , then Add Generated dll to Addin Folder or ProjectClasses and it will show in Addin Tree in Application.
     
 

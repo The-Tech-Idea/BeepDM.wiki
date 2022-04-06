@@ -163,7 +163,7 @@ namespace DataManagment_Engine
     }
 }
 ````
- * Lets say you have another Implementation for the Log Module.
+ * Lets say you have another Implementation for the Log Module and Error Handler Module
  * Change the following lines
 ````
   Builder.RegisterType<YourLogger>().As<IDMLogger>().SingleInstance();

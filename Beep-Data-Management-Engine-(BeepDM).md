@@ -175,9 +175,7 @@ namespace DataManagment_Engine
 ## Create New Data Source 
  
   * Create New Class Implementing "IDataSource".
-  * Deploy new Class Dll to ConnectionDrivers Directory in the Application.
-  * Run "Connection Drivers" Module from Addin Tree in Application. Add new Record and Select Your Class From "Class Handler" Column.
-  * Or Update File "ConnectionConfig.json" in the Config Folder in Application Folder.
+ 
 
 ### Example of IDataSource _Implementation_
 
@@ -381,6 +379,14 @@ namespace TheTechIdea.Beep.Cloud
 }
 
 ```
+## Add New Data Source to Platform 
+  * First Add new DLL Created for your DataSource to "ProjectClasses" Folder
+  * Add if Needed DataSource Drivers in "ConnectionDrivers" Folder
+  * Create new Entry/Record in "ConnectionConfig.json" File for your DataSource. or use BeepEnterprize Application 
+     * Run "Connection Drivers" Module from Addin Tree in Application. Add new Record and Select Your Class From "Class Handler" Column.
+     * Or Update File "ConnectionConfig.json" in the Config Folder in Application Folder.
+
+![Beep Enterprize Configuration Menu](https://github.com/fahadTheTechIdea/gfx/blob/953b0dc53f5c3da7f78ebe0f3aef5d180d6ab11d/ConfigurationMenu.png)
   
 ## Create New Addin
   * Create usercontrol of Form Implementing "IDM_Addin" , then Add Generated dll to Addin Folder or ProjectClasses and it will show in Addin Tree in Application.

@@ -1,9 +1,5 @@
 # Using Beep Data Management Engine
 
-  * This is a Engine That will people from regular clerk trying to make sense of his data from excel sheet or text file to a Data Analyst working to make decision.
-  * Its based on Modular Design and Most of the Engine is expandable.
-  * It support most of the major Databases's out of the box like oracle,sqlserver, mysql, .... etc.
-
 The Directory Structure for Every Beep Data Management Project has the following Directories:
 
 1. **Addin**          : Where you place all DLL that have "Addin" Interface (usercontrol, form,class,etc ..)

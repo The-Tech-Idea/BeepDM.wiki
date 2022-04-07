@@ -388,7 +388,7 @@ namespace TheTechIdea.Beep.Cloud
 ## Add New Data Source to Platform 
   * First Add new DLL Created for your DataSource to "ProjectClasses" Folder
   * Add if Needed DataSource Drivers in "ConnectionDrivers" Folder
-  * Create new Entry/Record in "ConnectionConfig.json" File for your DataSource. or use BeepEnterprize Application 
+  * Create new Entry/Record in "ConnectionConfig.json" File for your DataSource. or use [Beep Enterprize Winform Application](https://github.com/The-Tech-Idea/BeepEnterprize.winform) 
      * Run "Connection Drivers" Module from Addin Tree in Application. Add new Record and Select Your Class From "Class Handler" Column.
      * Or Update File "ConnectionConfig.json" in the Config Folder in Application Folder.
 

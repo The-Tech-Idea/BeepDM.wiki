@@ -397,7 +397,13 @@ namespace TheTechIdea.Beep.Cloud
   
 ## Create New Addin
  * Create usercontrol,Form or Class Implementing "IDM_Addin".
- * Example 
+ * All IDM_Addin Implementation should have this attribute,Where "addinType" tells the Engine the type of Addin.
+````
+    [AddinAttribute(Caption = "Copy Entity Manager", Name = "CopyEntityManager", misc = "ImportDataManager", addinType = AddinType.Class)]
+    public class CopyEntityManager : IDM_Addin
+    
+````
+ * Example of implementing the 2 Main Method in any Addin
     ````
         public void Run(IPassedArgs pPassedarg)
         {
@@ -434,6 +440,63 @@ namespace TheTechIdea.Beep.Cloud
             }
         }
     ````
+ * Example on how Call IDM_Addin
+````
+  AddinAttribute attrib = new AddinAttribute();
+                if (DMEEditor.assemblyHandler.AddIns.Where(c => c.ObjectName.Equals(pagename, StringComparison.OrdinalIgnoreCase)).Any())
+                {
+                    Type type = DMEEditor.assemblyHandler.AddIns.Where(c => c.ObjectName.Equals(pagename, StringComparison.OrdinalIgnoreCase)).FirstOrDefault().GetType();
+                     attrib = (AddinAttribute)type.GetCustomAttribute(typeof(AddinAttribute), false);
+                    if (attrib != null)
+                    {
+                        if (attrib.displayType == DisplayType.Popup)
+                        {
+                            displayType = DisplayType.Popup;
+                        }
+                    }
+                }
+               
+                ErrorsandMesseges = new ErrorsInfo();
+                switch (attrib.addinType)
+                {
+                    case AddinType.Form:
+                        ShowForm(pagename, DMEEditor, new string[] { }, Passedarguments);
+                        break;
+                    case AddinType.Control:
+                         Type type = DMEEditor.assemblyHandler.AddIns.Where(c => c.ObjectName.Equals(pagename, StringComparison.OrdinalIgnoreCase)).FirstOrDefault().GetType();
+                UserControl uc = (UserControl)Activator.CreateInstance(type);
+                if (uc != null)
+                {
+                    addin = (IDM_Addin)uc;
+                    if (e.Objects == null)
+                    {
+                        e.Objects = new List<ObjectItem>();
+                    }
+                    e.Objects.AddRange(CreateArgsParameterForVisUtil());
+                    form.Text = addin.AddinName;
+                    addin.SetConfig(pDMEEditor, DMEEditor.Logger, DMEEditor.Utilfunction, args, e, ErrorsandMesseges);
+                    form.AddControl(uc,addin.AddinName);
+                    form.Width = uc.Width + 50;
+                    form.Height = uc.Height + 50;
+                    uc.Dock = DockStyle.Fill;
+                    form.Title = addin.AddinName;
+                    form.PreClose -= Form_PreClose;
+                    form.PreClose += Form_PreClose;
+                    form.Show();
+                        break;
+                    case AddinType.Class:
+                        RunAddinClass(pagename,DMEEditor, new string[] { }, Passedarguments);
+                        break;
+                    case AddinType.Page:
+                        break;
+                    case AddinType.Link:
+                        break;
+                    default:
+                        break;
+                }
+               
+````
+
  * Add Generated dll to Addin Folder or ProjectClasses and it will show in Addin Tree in Application.
  * Also, all IDM_Addin Implementations will be stored under Assembly_handler Class in DMEditor.
     
@@ -543,7 +606,3 @@ namespace AssemblyLoader_AIandApps
     }
 }
 ````
-
- * Example on how Call IDM_Addin
-
-

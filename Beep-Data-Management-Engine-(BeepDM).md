@@ -387,14 +387,67 @@ namespace TheTechIdea.Beep.Cloud
 
 ```
 ## Add New Data Source to Platform 
-  * First Add new DLL Created for your DataSource to "ProjectClasses" Folder
-  * Add if Needed DataSource Drivers in "ConnectionDrivers" Folder
-  * Create new Entry/Record in "ConnectionConfig.json" File for your DataSource. or use [Beep Enterprize Winform Application](https://github.com/The-Tech-Idea/BeepEnterprize.winform) 
-     * Run "Connection Drivers" Module from Addin Tree in Application. Add new Record and Select Your Class From "Class Handler" Column.
-     * Or Update File "ConnectionConfig.json" in the Config Folder in Application Folder.
-
-![Beep Enterprize Configuration Menu](https://github.com/fahadTheTechIdea/gfx/blob/953b0dc53f5c3da7f78ebe0f3aef5d180d6ab11d/ConfigurationMenu.png)
   
+  * Add if Needed **DataSource** Drivers in "**ConnectionDrivers**" Folder
+  * Create new Entry/Record in "ConnectionConfig.json" File for your DataSource. or use [Beep Enterprize Winform Application](https://github.com/The-Tech-Idea/BeepEnterprize.winform) 
+  * Create a **DataConnection** Implementing **IDataConnection** Interface
+ * Example:
+````
+            ConnectionDriversConfig driversConfig = new ConnectionDriversConfig();
+            driversConfig.version = p[1];
+            driversConfig.AdapterType = "System.Data.SqlClient" + "." + "SqlDataAdapter";
+            driversConfig.DbConnectionType = "System.Data.SqlClient" + "." + "SqlConnection";
+            driversConfig.CommandBuilderType = "System.Data.SqlClient" + "." + "SqlCommandBuilder";
+            driversConfig.DbTransactionType = "System.Data.SqlClient" + "." + "SqlTransaction";
+            driversConfig.PackageName = "System.Data.SqlClient";
+            driversConfig.DriverClass = "System.Data.SqlClient";
+            driversConfig.iconname = iconfile;
+            driversConfig.classHandler = SqlDataSourceClass;// Your IDataSource Implementation
+            driversConfig.DatasourceCategory = DatasourceCategory.RDBMS;
+            driversConfig.ConnectionString = connectionstringformat; //used to in DataConnection Object to replace Connection values 
+            driversConfig.ADOType = true;
+            DMEEditor.ConfigEditor.DataDriversClasses.Add(driversConfig);
+````
+  * Add new DLL Created for your New **DataSource** Class and **Connection** Class to "ProjectClasses" Folder
+  * Run "Connection Drivers" Module from Addin Tree in Application. Add new Record and Select Your Class From "Class Handler" Column.
+  * Or Update File "ConnectionConfig.json" in the Config Folder in Application Folder. using ![Beep Enterprize Configuration Menu](https://github.com/fahadTheTechIdea/gfx/blob/953b0dc53f5c3da7f78ebe0f3aef5d180d6ab11d/ConfigurationMenu.png)
+ 
+  * example how to implement and use DataSourceDriver ConnectionString to replace values for connection Parameters
+````
+ public string ReplaceValueFromConnectionString()
+        {
+            string rep="";
+            if (string.IsNullOrWhiteSpace(DataSourceDriver.ConnectionString) == false )
+            {
+
+                rep = DataSourceDriver.ConnectionString.Replace("{Host}", ConnectionProp.Host);
+                rep = rep.Replace("{UserID}", ConnectionProp.UserID);
+                rep = rep.Replace("{Password}", ConnectionProp.Password);
+                rep = rep.Replace("{Database}", ConnectionProp.Database);
+                rep = rep.Replace("{Port}", ConnectionProp.Port.ToString());
+              
+              
+                if (rep.Contains("{Url}"))
+                {
+                    rep = rep.Replace("{Url}", ConnectionProp.Url);
+                }
+                if (!string.IsNullOrEmpty(ConnectionProp.FilePath))
+                {
+                    if (ConnectionProp.FilePath.StartsWith(".") || ConnectionProp.FilePath.Equals("./") || ConnectionProp.FilePath.Equals(".\\"))
+                    {
+                        ConnectionProp.FilePath = ConnectionProp.FilePath.Replace(".", DMEEditor.ConfigEditor.ExePath);
+                    }
+                }
+               
+                if (rep.Contains("{File}"))
+                {
+                    rep = rep.Replace("{File}", Path.Combine(ConnectionProp.FilePath, ConnectionProp.FileName));
+                }
+            }
+           
+             return rep;             
+        }
+````
 ## Create New Addin
  * Create usercontrol,Form or Class Implementing "IDM_Addin".
  * All IDM_Addin Implementation should have this attribute,Where "addinType" tells the Engine the type of Addin.

@@ -397,11 +397,50 @@ namespace TheTechIdea.Beep.Cloud
   
 ## Create New Addin
   * Create usercontrol of Form Implementing "IDM_Addin" , then Add Generated dll to Addin Folder or ProjectClasses and it will show in Addin Tree in Application.
+ * Also, all IDM_Addin Implementations will be stored under Assembly_handler Class in DMEditor.
     
 ## Create Extension for Engine
  * Create a Project with Class that Implement "LoadingExtensions"
+   * Example 
+    ````
+        public void Run(IPassedArgs pPassedarg)
+        {
+           // Run Method that Can used as standard call to implement Function using IPassedArgs as passed parameters
+        }
+
+        public void SetConfig(IDMEEditor pbl, IDMLogger plogger, IUtil putil, string[] args, IPassedArgs e, IErrorsInfo per)
+        {
+            DMEEditor = pbl; // The Mother Class is always Passed on , you will full access to the Engine and all Data Sources
+
+            Passedarg = e; // IPassedArgs always used to Pass Arguments, Like DataSource Name 
+            Logger = plogger;
+            ErrorObject = per;
+
+            // Examples
+
+            IDataSource dataSource = DMEEditor.GetDataSource(Passedarg.DatasourceName);
+            if (dataSource != null)
+            {
+                dataSource.Openconnection();
+            }
+
+            foreach(AssemblyClassDefinition cls in DMEEditor.ConfigEditor.DataSourcesClasses)
+            {
+                this.classHandlerComboBox.Items.Add(cls.className);
+            }
+            foreach (var item in Enum.GetValues(typeof(DatasourceCategory)))
+            {
+                DatasourceCategoryComboBox.Items.Add(item);
+            }
+            foreach (var item in Enum.GetValues(typeof(DataSourceType)))
+            {
+                DatasourceTypeComboBox.Items.Add(item);
+            }
+        }
+    ````
  * Add Created DLL's to LoadingExtensions Folder.
  * This will allow Assembly_Handler Class to Load new Data Classes and Extensions.
  * Example is [Extension to Add new Classes for AI and App Builder in Beep Enterprize](https://github.com/The-Tech-Idea/BeepEnterprize.winform/tree/master/Plugin/AssemblyLoader_AIandApps)
+ * Example on how Call IDM_Addin
 
 

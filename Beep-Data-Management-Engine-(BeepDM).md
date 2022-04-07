@@ -398,5 +398,10 @@ namespace TheTechIdea.Beep.Cloud
 ## Create New Addin
   * Create usercontrol of Form Implementing "IDM_Addin" , then Add Generated dll to Addin Folder or ProjectClasses and it will show in Addin Tree in Application.
     
+## Create Extension for Engine
+ * Create a Project with Class that Implement "LoadingExtensions"
+ * Add Created DLL's to LoadingExtensions Folder.
+ * This will allow Assembly_Handler Class to Load new Data Classes and Extensions.
+ * Example is [Extension to Add new Classes for AI and App Builder in Beep Enterprize](https://github.com/The-Tech-Idea/BeepEnterprize.winform/tree/master/Plugin/AssemblyLoader_AIandApps)
 
 

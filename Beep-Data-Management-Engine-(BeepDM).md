@@ -1,5 +1,3 @@
-# Using Beep Data Management Engine
-
 ## Main Components of Beep Engine (interfaces)
 
 

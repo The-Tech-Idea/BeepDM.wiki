@@ -32,10 +32,10 @@
 
 # Lets get to the good part
 
-## Main Classes in the Platfrom
+## Major Classes in the Platfrom
 ![Image of Yaktocat](https://github.com/fahadTheTechIdea/gfx/blob/master/DataManagementEngine.png) 
 
-## Main Class For Platform is _**DMEEditor**_
+## Mother Class _**DMEEditor**_
  * This Class has to initiated to start using the Platform
  * All features in this class is a **Plugin**.
 

@@ -442,6 +442,108 @@ namespace TheTechIdea.Beep.Cloud
  * Add Created DLL's to LoadingExtensions Folder.
  * This will allow Assembly_Handler Class to Load new Data Classes and Extensions.
  * Example is [Extension to Add new Classes for AI and App Builder in Beep Enterprize](https://github.com/The-Tech-Idea/BeepEnterprize.winform/tree/master/Plugin/AssemblyLoader_AIandApps)
+ ````
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+using TheTechIdea.Tools;
+using TheTechIdea.Util;
+
+namespace AssemblyLoader_AIandApps
+{
+    internal class AssemblyLoaderExtension : ILoaderExtention
+    {
+        public IAssemblyHandler Loader { get; set; }
+        public AssemblyLoaderExtension(IAssemblyHandler ploader)
+        {
+            Loader = ploader;
+
+        }
+        public IErrorsInfo LoadAllAssembly()
+        {
+            ErrorsInfo er = new ErrorsInfo();
+            foreach (var item in Loader.Assemblies)
+            {
+                try
+                {
+                    Type[] t;
+                    Assembly asm = item.DllLib;
+                    try
+                    {
+                        try
+                        {
+                            t = asm.GetTypes();
+                        }
+                        catch (Exception ex2)
+                        {
+
+                            try
+                            {
+
+                                t = asm.GetExportedTypes();
+                            }
+                            catch (Exception ex3)
+                            {
+                                t = null;
+
+                            }
+
+                        }
+
+                        if (t != null)
+                        {
+                            foreach (var mytype in t) //asm.DefinedTypes
+                            {
+                                TypeInfo type = mytype.GetTypeInfo();
+                                string[] p = asm.FullName.Split(new char[] { ',' });
+                                p[1] = p[1].Substring(p[1].IndexOf("=") + 1);
+                                Console.WriteLine(p[1]);
+
+                                //-------------------------------------------------------
+                                // Get IAppBuilder  Definitions
+                                if (type.ImplementedInterfaces.Contains(typeof(IAppBuilder)))
+                                {
+                                    Loader.ConfigEditor.AppWritersClasses.Add(Loader.GetAssemblyClassDefinition(type, "IAppBuilder"));
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                    }
+                }
+                catch (Exception ex)
+                {
+                }
+            }
+            return er;
+        }
+
+        public IErrorsInfo Scan()
+        {
+            ErrorsInfo er = new ErrorsInfo();
+            try
+            {
+
+                LoadAllAssembly();
+                er.Flag = Errors.Ok;
+            }
+            catch (Exception ex)
+            {
+                er.Ex = ex;
+                er.Flag = Errors.Failed;
+                er.Message = ex.Message;
+
+            }
+            return er;
+        }
+    }
+}
+````
+
  * Example on how Call IDM_Addin
 
 

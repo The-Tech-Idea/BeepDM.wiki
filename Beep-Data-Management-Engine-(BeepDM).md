@@ -32,7 +32,7 @@
 
 # Lets get to the good part
 
-## This graph Show main Classes in the Platfrom
+## Main Classes in the Platfrom
 ![Image of Yaktocat](https://github.com/fahadTheTechIdea/gfx/blob/master/DataManagementEngine.png) 
 
 ## Main Class For Platform is _**DMEEditor**_

@@ -1,6 +1,14 @@
 # Using Beep Data Management Engine
 
-The Directory Structure for Every Beep Data Management Project has the following Directories:
+## Main Components of Beep Engine (interfaces)
+
+
+<!-- wp:list {"ordered":true} -->
+<ol><li><strong>IDMEEditor </strong>: Mother Class for all Below Classes.</li><li><strong>IDataSource</strong>:  Class implementation of Beep DataSource.</li><li><strong>IETL</strong>: Extract,Transform and Load Module.</li><li><strong>IConfigEditor</strong>: Configuration Class that handles configuration loading/saving.</li><li><strong>IDataTypesHelper</strong>: Handles Data Type Mapping and Configurations.</li><li><strong>IUtil</strong>: Handles common Functions used by Engine.</li><li><strong>IAssemblyHandler</strong>: Handles Loading Assembly and Extracting needed Class implementations of (DataSources, Drivers, IDM_Addin, Extrensions, etc..).</li><li><strong>IErrorsInfo</strong>: Handles Error Handling.</li><li><strong>IDMLogger</strong>: Handles Logging.</li><li><strong>IJsonLoader</strong>: Handles Json Load/Save Files.</li><li><strong>IClassCreator</strong>: Creates Classes/Types of Data source Entities.</li><li><strong>IWorkFlowEditor</strong>: Data WorkFlows Manager.</li><li><strong>IWorkFlowStepEditor</strong>: Data WorkFlow Step/Stage Manager.</li><li><strong>IRuleParser</strong>: Data Rules Parsers used in Workflows.</li><li><strong>IRulesEditor</strong>: Data Rules Manager.</li></ol>
+<!-- /wp:list -->
+
+## The Directory Structure for Every Beep Data Management Project has the following Directories
+
 
 1. **Addin**          : Where you place all DLL that have "Addin" Interface (usercontrol, form,class,etc ..)
 2. **AI**             : Where we store all AI scripts (user Later)

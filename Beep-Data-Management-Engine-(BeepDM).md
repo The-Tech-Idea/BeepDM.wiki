@@ -460,7 +460,21 @@ namespace TheTechIdea.Beep.Cloud
                 switch (attrib.addinType)
                 {
                     case AddinType.Form:
-                        ShowForm(pagename, DMEEditor, new string[] { }, Passedarguments);
+                         Type type = DMEEditor.assemblyHandler.AddIns.Where(c => c.ObjectName.Equals(pagename, StringComparison.OrdinalIgnoreCase)).FirstOrDefault().GetType(); //dllname.Remove(dllname.IndexOf(".")) + ".Forms." + pagename
+                form = (Form)Activator.CreateInstance(type);
+                if (form != null)
+                {
+                    addin = (IDM_Addin)form;
+                    if (e.Objects == null)
+                    {
+                        e.Objects = new List<ObjectItem>();
+                    }
+                    e.Objects.AddRange(CreateArgsParameterForVisUtil());
+                    addin.SetConfig(pDMEEditor, DMEEditor.Logger, DMEEditor.Utilfunction, args, e, ErrorsandMesseges);
+                    form.Text = addin.AddinName;
+                    form.ShowDialog();
+
+                }
                         break;
                     case AddinType.Control:
                          Type type = DMEEditor.assemblyHandler.AddIns.Where(c => c.ObjectName.Equals(pagename, StringComparison.OrdinalIgnoreCase)).FirstOrDefault().GetType();

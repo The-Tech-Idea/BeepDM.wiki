@@ -396,12 +396,8 @@ namespace TheTechIdea.Beep.Cloud
 ![Beep Enterprize Configuration Menu](https://github.com/fahadTheTechIdea/gfx/blob/953b0dc53f5c3da7f78ebe0f3aef5d180d6ab11d/ConfigurationMenu.png)
   
 ## Create New Addin
-  * Create usercontrol of Form Implementing "IDM_Addin" , then Add Generated dll to Addin Folder or ProjectClasses and it will show in Addin Tree in Application.
- * Also, all IDM_Addin Implementations will be stored under Assembly_handler Class in DMEditor.
-    
-## Create Extension for Engine
- * Create a Project with Class that Implement "LoadingExtensions"
-   * Example 
+ * Create usercontrol,Form or Class Implementing "IDM_Addin".
+ * Example 
     ````
         public void Run(IPassedArgs pPassedarg)
         {
@@ -438,6 +434,11 @@ namespace TheTechIdea.Beep.Cloud
             }
         }
     ````
+ * Add Generated dll to Addin Folder or ProjectClasses and it will show in Addin Tree in Application.
+ * Also, all IDM_Addin Implementations will be stored under Assembly_handler Class in DMEditor.
+    
+## Create Extension for Engine
+ * Create a Project with Class that Implement "LoadingExtensions"
  * Add Created DLL's to LoadingExtensions Folder.
  * This will allow Assembly_Handler Class to Load new Data Classes and Extensions.
  * Example is [Extension to Add new Classes for AI and App Builder in Beep Enterprize](https://github.com/The-Tech-Idea/BeepEnterprize.winform/tree/master/Plugin/AssemblyLoader_AIandApps)
